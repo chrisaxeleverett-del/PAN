@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Warm Little Delivery</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="game.css">
+  <script src="main.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body class="game-page">
+  <div id="snow" aria-hidden="true"></div>
+
+  <main class="page">
+    <h1 class="one-line">Warm Little Delivery</h1>
+
+    <div class="warmth">
+      <span id="warmth-text">Warmth: 0 of 12</span>
+      <div class="bar"><div id="bar-fill" class="bar-fill"></div></div>
+    </div>
+
+    <div id="field" class="field">
+      <!-- The snowy street -->
+      <svg class="street" viewBox="0 0 400 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <circle cx="320" cy="70" r="28" fill="#fff3cf"/>
+        <g fill="#33407f">
+          <path d="M10 380 V265 L60 220 L110 265 V380Z"/>
+          <path d="M120 380 V240 L165 195 L210 240 V380Z"/>
+          <path d="M290 380 V255 L340 210 L390 255 V380Z"/>
+        </g>
+        <g fill="#f3ecff">
+          <path d="M2 270 L60 214 L118 270 L110 276 L60 230 L10 276Z"/>
+          <path d="M112 245 L165 189 L218 245 L210 251 L165 206 L120 251Z"/>
+          <path d="M282 260 L340 204 L398 260 L390 266 L340 220 L290 266Z"/>
+        </g>
+        <g fill="#ffce73">
+          <rect x="32" y="285" width="20" height="24" rx="3"/>
+          <rect x="68" y="285" width="20" height="24" rx="3"/>
+          <rect x="140" y="265" width="18" height="24" rx="3"/>
+          <rect x="172" y="265" width="18" height="24" rx="3"/>
+          <rect x="312" y="280" width="20" height="24" rx="3"/>
+          <rect x="348" y="280" width="20" height="24" rx="3"/>
+        </g>
+        <circle cx="250" cy="262" r="34" fill="#ffce73" opacity="0.22"/>
+        <path d="M250 385 V268" stroke="#1a2150" stroke-width="6"/>
+        <circle cx="250" cy="262" r="10" fill="#ffe9a8"/>
+        <path d="M0 375 Q100 355 200 372 T400 368 V440 H0Z" fill="#eef1ff"/>
+      </svg>
+
+      <div id="falling" aria-hidden="true"></div>
+
+      <!-- The little rider -->
+      <div id="rider" class="rider" aria-hidden="true">
+        <svg viewBox="0 0 90 110">
+          <path d="M33 47 L20 58 M57 47 L70 58" stroke="#8557bd" stroke-width="9" stroke-linecap="round"/>
+          <rect x="29" y="36" width="32" height="30" rx="10" fill="#8557bd"/>
+          <circle cx="45" cy="22" r="15" fill="#ffe0c7"/>
+          <path d="M28 21 A17 17 0 0 1 62 21 Z" fill="#f49ac1"/>
+          <circle cx="39" cy="26" r="2" fill="#3a2450"/>
+          <circle cx="51" cy="26" r="2" fill="#3a2450"/>
+          <path d="M41 30 Q45 34 49 30" stroke="#3a2450" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <rect x="30" y="35" width="30" height="9" rx="4.5" fill="#ffce73"/>
+          <rect x="39" y="86" width="12" height="22" rx="6" fill="#2a1740"/>
+          <path d="M29 66 H61 L57 94 Q45 101 33 94Z" fill="#5fb3a8"/>
+          <path d="M16 59 H74" stroke="#2a1740" stroke-width="5" stroke-linecap="round"/>
+          <rect x="23" y="58" width="44" height="18" rx="5" fill="#c98f3f"/>
+          <path d="M23 67 H67 M34 58 V76 M45 58 V76 M56 58 V76" stroke="#9a6a28" stroke-width="2"/>
+          <circle cx="45" cy="84" r="5" fill="#ffe9a8"/>
+        </svg>
+      </div>
+
+      <!-- Start screen -->
+      <div id="start-screen" class="screen">
+        <p>It's a snowy night, and this little rider is still out working.</p>
+        <p>Slide left and right to catch warm things. There's no timer, and you can't lose.</p>
+        <button id="start-btn" class="btn" type="button">Let's help 🧣</button>
+      </div>
+
+      <!-- Ending -->
+      <div id="end-screen" class="screen" hidden>
+        <p class="home" aria-hidden="true">🏡</p>
+        <p>The little rider made it home, safe and warm.</p>
+        <p>You care about people most of us forget to think about. It's one of my favourite things about you. 💜</p>
+        <a class="btn" href="music.html">Next gift 🎵</a>
+        <button id="again-btn" class="text-btn" type="button">Play again</button>
+      </div>
+    </div>
+
+    <p id="message" class="message" aria-live="polite">Drag, move your mouse, or use the ← → keys</p>
+    <a id="skip" class="text-btn" href="music.html">Skip to the next gift</a>
+  </main>
+</body>
+</html>

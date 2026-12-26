@@ -1,0 +1,158 @@
+/* ---------- Page colors ---------- */
+.grateful-page {
+  --bg1: #2f1b52;
+  --bg2: #54398a;
+  --bg3: #764a96;
+  --bg4: #8a4778;
+}
+
+.grateful-page .page {
+  padding-top: 70px;
+}
+
+.grateful-page .small-text {
+  color: var(--cream);
+}
+
+/* ---------- Fairy lights ---------- */
+.lights {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 2;
+  height: 50px;
+  pointer-events: none;
+}
+
+.lights svg {
+  display: block;
+  width: 100%;
+  height: 40px;
+}
+
+.bulb {
+  position: absolute;
+  width: 11px;
+  height: 15px;
+  margin-left: -5px;
+  background: var(--bulb);
+  border-radius: 50% 50% 55% 55%;
+  box-shadow: 0 0 14px 4px var(--bulb);
+  animation: bulb-glow 1.6s ease-in-out infinite alternate;
+}
+
+/* ---------- Snowy hill ---------- */
+.hill {
+  position: fixed;
+  bottom: -90px;
+  left: -10%;
+  z-index: 0;
+  width: 120%;
+  height: 160px;
+  background: linear-gradient(#f7f1ff, #cdbdec);
+  border-radius: 50% 50% 0 0;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* ---------- The reason card ---------- */
+.reason {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 128px;
+  padding: 18px 22px;
+  background: linear-gradient(160deg, #fffaf0, #f3e6ff);
+  border: 2px solid var(--lavender);
+  border-radius: 18px;
+  box-shadow: 0 0 34px rgba(205, 180, 236, 0.45);
+  color: #3d2350;
+  font-weight: 600;
+}
+
+.reason.show {
+  animation: appear 0.6s ease-out;
+}
+
+/* ---------- Tulips ---------- */
+.tulips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  max-width: 324px;
+}
+
+.tulip-btn {
+  width: 74px;
+  height: 120px;
+  background: none;
+  border: none;
+  border-radius: 14px;
+  color: #b9a6d8;
+  cursor: pointer;
+  transition: color 0.8s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tulip-btn:focus-visible {
+  outline: 3px solid var(--cream);
+}
+
+.tulip-btn svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.whole {
+  transform: scale(0.75);
+  transform-origin: 40px 118px;
+  transition: transform 0.9s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.petal {
+  transform: scaleX(0.6);
+  transform-origin: 40px 56px;
+  transition: transform 0.9s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+/* ---------- When a tulip blooms ---------- */
+.tulip-btn.bloomed {
+  color: var(--petal);
+  filter: drop-shadow(0 0 10px var(--petal));
+}
+
+.bloomed .whole {
+  transform: scale(1);
+}
+
+.bloomed .petal {
+  transform: scaleX(1);
+}
+
+.bloomed .petal-left {
+  transform: rotate(-16deg);
+}
+
+.bloomed .petal-right {
+  transform: rotate(16deg);
+}
+
+/* ---------- Counter and button ---------- */
+.count {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+#next-gift {
+  position: relative;
+}
+
+/* ---------- Animations ---------- */
+@keyframes bulb-glow {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}

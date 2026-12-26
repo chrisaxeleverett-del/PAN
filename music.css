@@ -1,0 +1,152 @@
+/* ---------- Page colors ---------- */
+.music-page {
+  --bg1: #251345;
+  --bg2: #45256f;
+  --bg3: #613381;
+  --bg4: #7a3f6e;
+}
+
+.music-page .page {
+  padding: 32px 20px 48px;
+}
+
+.music-page .small-text {
+  color: var(--cream);
+}
+
+/* ---------- Shelf ---------- */
+.shelf {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  overflow: visible;
+}
+
+.shelf-glow {
+  animation: shelf-glow 2s ease-in-out infinite alternate;
+}
+
+.shelf-flame {
+  transform-origin: 294px 86px;
+  animation: flicker 1.7s ease-in-out infinite;
+}
+
+/* ---------- Record player ---------- */
+.player {
+  position: relative;
+  width: 250px;
+  height: 220px;
+  background: linear-gradient(160deg, #b67b48, #8a5530);
+  border-radius: 20px;
+  box-shadow: 0 12px 34px rgba(20, 8, 40, 0.5);
+}
+
+.record {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  display: grid;
+  place-items: center;
+  width: 190px;
+  height: 190px;
+  background:
+    conic-gradient(rgba(255, 255, 255, 0.16), transparent 12% 45%, rgba(255, 255, 255, 0.16) 52%, transparent 62% 95%, rgba(255, 255, 255, 0.16)),
+    repeating-radial-gradient(circle, #1a1024 0 3px, #2d1d3d 4px 5px);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  animation: spin 3.5s linear infinite;
+  animation-play-state: paused;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.record:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 3px;
+}
+
+.record-label {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  background: linear-gradient(135deg, #f49ac1, #cdb4ec);
+  border: 3px solid var(--cream);
+  border-radius: 50%;
+  font-size: 1.6rem;
+}
+
+.needle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 7px;
+  height: 118px;
+  background: linear-gradient(#fff6e6, #d9c7a8);
+  border-radius: 5px;
+  pointer-events: none;
+  transform: rotate(0deg);
+  transform-origin: 50% 8px;
+  transition: transform 0.7s ease-in-out;
+}
+
+.needle::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -8px;
+  width: 23px;
+  height: 23px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+
+.player.playing .record {
+  animation-play-state: running;
+}
+
+.player.playing .needle {
+  transform: rotate(26deg);
+}
+
+.record-hint {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* ---------- Floating notes ---------- */
+.notes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.note {
+  position: absolute;
+  bottom: 60%;
+  color: var(--cream);
+  font-size: 1.7rem;
+  text-shadow: 0 0 10px var(--tulip);
+  animation: note-float 2.8s ease-out forwards;
+}
+
+/* ---------- Spotify button ---------- */
+.spotify-btn {
+  background: linear-gradient(135deg, #f9b8d3, #d9c3f7);
+}
+
+/* ---------- Animations ---------- */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shelf-glow {
+  from { opacity: 0.45; }
+  to { opacity: 0.9; }
+}
+
+@keyframes note-float {
+  from { opacity: 0; transform: translateY(0) rotate(-8deg); }
+  25% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--drift), -170px) rotate(16deg); }
+}

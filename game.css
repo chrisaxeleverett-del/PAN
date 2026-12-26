@@ -1,0 +1,150 @@
+/* ---------- Page colors ---------- */
+.game-page {
+  --bg1: #1c2258;
+  --bg2: #35408c;
+  --bg3: #54449a;
+  --bg4: #6b4a94;
+}
+
+.game-page .page {
+  gap: 12px;
+  padding: 20px 16px;
+}
+
+/* ---------- Warmth bar ---------- */
+.warmth {
+  width: 100%;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.bar {
+  height: 14px;
+  margin-top: 4px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+.bar-fill {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #f49ac1, #ffce73);
+  border-radius: 999px;
+  transition: width 0.4s ease-out;
+}
+
+/* ---------- Game area ---------- */
+.field {
+  position: relative;
+  width: 100%;
+  height: 440px;
+  max-height: 62vh;
+  min-height: 360px;
+  overflow: hidden;
+  background: linear-gradient(#1a2154, #46509f 70%, #7a72bd);
+  border: 2px solid #bcd3f7;
+  border-radius: 20px;
+  box-shadow: 0 0 36px rgba(150, 190, 255, 0.4);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.street {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.rider {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  width: 90px;
+  height: 110px;
+}
+
+.rider svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rider.happy svg {
+  animation: rider-hop 0.35s ease-out;
+}
+
+.item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  font-size: 2rem;
+  line-height: 44px;
+  text-align: center;
+  filter: drop-shadow(0 0 8px rgba(255, 206, 115, 0.8));
+}
+
+.pop {
+  position: absolute;
+  width: 140px;
+  margin-left: -70px;
+  color: #ffffff;
+  font-weight: 600;
+  text-shadow: 0 1px 6px #1a2154;
+  pointer-events: none;
+  animation: pop-up 0.9s ease-out forwards;
+}
+
+/* ---------- Start and ending screens ---------- */
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  background: rgba(28, 30, 84, 0.86);
+  cursor: default;
+  touch-action: auto;
+  animation: appear 0.6s ease-out;
+}
+
+.home {
+  font-size: 3.4rem;
+  line-height: 1.1;
+}
+
+/* ---------- Small text ---------- */
+.message {
+  min-height: 1.6em;
+  font-weight: 600;
+}
+
+.text-btn {
+  padding: 6px 10px;
+  background: none;
+  border: none;
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 1rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- Animations ---------- */
+@keyframes rider-hop {
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes pop-up {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-46px); }
+}
