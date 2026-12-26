@@ -2,10 +2,10 @@
 const reasons = [
   "I'm grateful that you were put into my path.",
   "I'm grateful to have someone as amazing as you as my friend.",
-  "I'm grateful for your kindness. It reaches people you've never even met, like the delivery driver out in the rain.",
-  "I'm grateful for your sweetness and your softness. They make the world gentler.",
-  "I'm grateful for your silliness. It makes ordinary days so much brighter.",
-  "I'm grateful for your brilliance. I adore the way your mind works.",
+  "I'm grateful for your kindness, and all the lil act of kindness you do. I am a better man, the world is a better place bc of you, Dearest Miss Pan.",
+  "I'm grateful for your sweetness and your softness. They make the world gentler. I am greatful the lil happy dance you make everytime you are excited abt sth.",
+  "I'm grateful for your silliness. It makes my ordinary days so much brighter, and full with laughter, and love.",
+  "I'm grateful for your brilliance. I adore the way your mind works, the way you are curious and passionate about so many things.",
   "I'm grateful that you're you. There's nobody else like you, my lil gremlin."
 ];
 
